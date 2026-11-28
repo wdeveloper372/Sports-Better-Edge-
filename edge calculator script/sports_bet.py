@@ -1,6 +1,5 @@
-"""Convert positive or negative American odds into raw implied probability.
-This take in American odds and returns the corresponding implied probability(decimal)."""
 def convert_american_odds_to_probability(odds: float) -> float:
+    """Convert positive or negative American odds into raw implied probability."""
     if odds == 0:
         raise ValueError("American odds cannot be 0.")
 
@@ -13,10 +12,8 @@ def convert_american_odds_to_probability(odds: float) -> float:
     return round(raw_probability, 4)
 
 
-"""Remove vig from two-way sharp odds and return normalized true probabilities.
-Does the calculation of the true probabilities after removing the vig and dividing it by the sum 
-of the implied probabilities."""
 def devig_to_probability(team_a_odds: float, team_b_odds: float) -> tuple[float, float]:
+    """Remove vig from two-way sharp odds and return normalized true probabilities."""
     implied_a = convert_american_odds_to_probability(team_a_odds)
     implied_b = convert_american_odds_to_probability(team_b_odds)
     total_implied = implied_a + implied_b
@@ -26,16 +23,38 @@ def devig_to_probability(team_a_odds: float, team_b_odds: float) -> tuple[float,
     return true_prob_a, true_prob_b
 
 
-"""Convert a probability input like 55 (percent) or 0.55 (decimal) into 0.55.
-Converts the input value to a decimal probability."""
 def normalize_probability(value: float) -> float:
+    """Convert a probability input like 55 (percent) or 0.55 (decimal) into 0.55."""
     return value / 100.0 if value > 1 else value
 
 
-"""Calculate edge in percentage points and return a recommendation.
-Does the calculation of the edge and provides a recommendation based on the result.
-This grabs the true probability and market probability as inputs and outputs the edge and recommendation."""
+def nfl_team_fair_prob(team_odds: float, opponent_odds: float) -> float:
+    """Calculate a single NFL team's fair win probability using two-way devig."""
+    team_prob = convert_american_odds_to_probability(team_odds)
+    opponent_prob = convert_american_odds_to_probability(opponent_odds)
+    return team_prob / (team_prob + opponent_prob)
+
+
+def soccer_team_fair_prob(team_odds: float, opponent_odds: float, teams_to_draw: float) -> float:
+    """Calculate a single soccer team's fair win probability using three-way devig."""
+    team_prob = convert_american_odds_to_probability(team_odds)
+    opponent_prob = convert_american_odds_to_probability(opponent_odds)
+    draw_prob = convert_american_odds_to_probability(teams_to_draw)
+    return team_prob / (team_prob + opponent_prob + draw_prob)
+
+
+def individual_soccer_player(player_odds: float, vig: float = 0.05, side: str = "yes") -> float:
+    """Calculate the fair probability for an individual soccer player prop."""
+    yes_prob = convert_american_odds_to_probability(player_odds) / (1.0 + vig)
+    if side.strip().lower() == "yes":
+        return yes_prob
+    if side.strip().lower() == "no":
+        return 1.0 - yes_prob
+    raise ValueError("Side must be 'yes' or 'no'.")
+
+
 def edge(true_prob: float, market_prob: float) -> tuple[float, str]:
+    """Calculate edge in percentage points and return a recommendation."""
     edge_percent = (true_prob - market_prob) * 100
 
     if edge_percent < 0:
@@ -49,32 +68,91 @@ def edge(true_prob: float, market_prob: float) -> tuple[float, str]:
 
 
 def main() -> None:
-    # 1. Collect Pinnacle's two-way American odds and Polymarket's prices from the user
-    pinnacle_side_a = float(input("Enter Pinnacle's odds for Side A (e.g. -118): "))
-    pinnacle_side_b = float(input("Enter Pinnacle's odds for Side B (e.g. -112): "))
-    polymarket_price_a = float(input("Enter Polymarket price for Side A (e.g. 55 or 0.55): "))
-    polymarket_price_b = float(input("Enter Polymarket price for Side B (e.g. 46 or 0.46): "))
+    while True:
+        print("\nWelcome to the Edge Calculator!")
+        print("Choose an option: 1, 2, 3, or 4")
 
-    # 2. Strip the vig from Pinnacle's odds to get the true no-vig probabilities (sum to 1.0)
-    true_prob_a, true_prob_b = devig_to_probability(pinnacle_side_a, pinnacle_side_b)
+        selection = input(
+            "What are you checking: NFL team to win: 1, Soccer team to win: 2, "
+            "Individual soccer player: 3 or Individual NFL player: 4? "
+        ).strip().lower()
 
-    # 3. Convert Polymarket inputs (e.g., 55 or 0.55) into standard decimal probabilities (0.0 to 1.0)
-    market_prob_a = normalize_probability(polymarket_price_a)
-    market_prob_b = normalize_probability(polymarket_price_b)
+        if selection == "1":
+            team_odds = float(input("Enter target NFL team's odds (e.g. -150): "))
+            opp_odds = float(input("Enter opponent NFL team's odds (e.g. +130): "))
+            market_price = float(input("Enter market price for target team (e.g. 58 or 0.58): "))
 
-    # 4. Compare true probabilities against Polymarket prices to get edge % and recommendation text
-    edge_percent_a, recommend_a = edge(true_prob_a, market_prob_a)
-    edge_percent_b, recommend_b = edge(true_prob_b, market_prob_b)
+            true_prob = nfl_team_fair_prob(team_odds, opp_odds)
+            market_prob = normalize_probability(market_price)
+            edge_percent, recommend = edge(true_prob, market_prob)
 
-    # 5. Display formatted results (:.2% converts decimals like 0.5061 to 50.61%; :+.2f shows +/- sign)
-    print(
-        f"\nSide A -> True Prob: {true_prob_a:.2%} | Market Prob: {market_prob_a:.2%} | "
-        f"Edge: {edge_percent_a:+.2f}% | {recommend_a}"
-    )
-    print(
-        f"Side B -> True Prob: {true_prob_b:.2%} | Market Prob: {market_prob_b:.2%} | "
-        f"Edge: {edge_percent_b:+.2f}% | {recommend_b}"
-    )
+            print(
+                f"\nNFL Team -> True Prob: {true_prob:.2%} | Market Prob: {market_prob:.2%} | "
+                f"Edge: {edge_percent:+.2f}% | {recommend}"
+            )
+
+        elif selection == "2":
+            team_odds = float(input("Enter target soccer team's odds (e.g. -250): "))
+            opp_odds = float(input("Enter other soccer team's odds (e.g. +650): "))
+            draw_odds = float(input("Enter draw odds (e.g. +380): "))
+            market_price = float(input("Enter market price for target team (e.g. 65 or 0.65): "))
+
+            true_prob = soccer_team_fair_prob(team_odds, opp_odds, draw_odds)
+            market_prob = normalize_probability(market_price)
+            edge_percent, recommend = edge(true_prob, market_prob)
+
+            print(
+                f"\nSoccer Team -> True Prob: {true_prob:.2%} | Market Prob: {market_prob:.2%} | "
+                f"Edge: {edge_percent:+.2f}% | {recommend}"
+            )
+
+        elif selection == "3":
+            player_odds = float(input("Enter soccer player 'Yes' odds (e.g. +105 or +200): "))
+            side = input("Which side are you checking ('yes' or 'no')? ").strip().lower()
+            vig_input = input("Enter assumed vig decimal (press Enter for default 0.05): ").strip()
+            vig = float(vig_input) if vig_input else 0.05
+            market_price = float(input("Enter market price for this side (e.g. 41 or 0.41): "))
+
+            true_prob = individual_soccer_player(player_odds, vig=vig, side=side)
+            market_prob = normalize_probability(market_price)
+            edge_percent, recommend = edge(true_prob, market_prob)
+
+            print(
+                f"\nSoccer Player ({side.upper()}) -> True Prob: {true_prob:.2%} | "
+                f"Market Prob: {market_prob:.2%} | Edge: {edge_percent:+.2f}% | {recommend}"
+            )
+
+        elif selection == "4":
+            pinnacle_side_a = float(input("Enter Pinnacle's odds for Side A (e.g. -118): "))
+            pinnacle_side_b = float(input("Enter Pinnacle's odds for Side B (e.g. -112): "))
+            polymarket_price_a = float(input("Enter Polymarket price for Side A (e.g. 55 or 0.55): "))
+            polymarket_price_b = float(input("Enter Polymarket price for Side B (e.g. 46 or 0.46): "))
+
+            true_prob_a, true_prob_b = devig_to_probability(pinnacle_side_a, pinnacle_side_b)
+
+            market_prob_a = normalize_probability(polymarket_price_a)
+            market_prob_b = normalize_probability(polymarket_price_b)
+
+            edge_percent_a, recommend_a = edge(true_prob_a, market_prob_a)
+            edge_percent_b, recommend_b = edge(true_prob_b, market_prob_b)
+
+            print(
+                f"\nSide A -> True Prob: {true_prob_a:.2%} | Market Prob: {market_prob_a:.2%} | "
+                f"Edge: {edge_percent_a:+.2f}% | {recommend_a}"
+            )
+            print(
+                f"Side B -> True Prob: {true_prob_b:.2%} | Market Prob: {market_prob_b:.2%} | "
+                f"Edge: {edge_percent_b:+.2f}% | {recommend_b}"
+            )
+
+        else:
+            print("Invalid selection. Please choose from the available options 1, 2, 3, or 4.")
+
+        another_calculation = input("\nDo you want to calculate another edge? (yes/no): ").strip().lower()
+        if another_calculation != "yes":
+            print("Thank you for using the edge calculator!")
+            break
+
 
 if __name__ == "__main__":
     main()
