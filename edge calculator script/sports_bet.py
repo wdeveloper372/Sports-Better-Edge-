@@ -78,6 +78,7 @@ def main() -> None:
         ).strip().lower()
 
         if selection == "1":
+            nfl_team_name = input("Enter NFL team name: ")
             team_odds = float(input("Enter target NFL team's odds (e.g. -150): "))
             opp_odds = float(input("Enter opponent NFL team's odds (e.g. +130): "))
             market_price = float(input("Enter market price for target team (e.g. 58 or 0.58): "))
@@ -92,6 +93,7 @@ def main() -> None:
             )
 
         elif selection == "2":
+            soccer_team_name = input("Enter soccer team name: ")
             team_odds = float(input("Enter target soccer team's odds (e.g. -250): "))
             opp_odds = float(input("Enter other soccer team's odds (e.g. +650): "))
             draw_odds = float(input("Enter draw odds (e.g. +380): "))
@@ -107,6 +109,7 @@ def main() -> None:
             )
 
         elif selection == "3":
+            soccer_player_name = input("Enter soccer player name: ")
             player_odds = float(input("Enter soccer player 'Yes' odds (e.g. +105 or +200): "))
             side = input("Which side are you checking ('yes' or 'no')? ").strip().lower()
             vig_input = input("Enter assumed vig decimal (press Enter for default 0.05): ").strip()
@@ -123,6 +126,7 @@ def main() -> None:
             )
 
         elif selection == "4":
+            nfl_player_name = input("Enter NFL player name: ")
             pinnacle_side_a = float(input("Enter Pinnacle's odds for Side A (e.g. -118): "))
             pinnacle_side_b = float(input("Enter Pinnacle's odds for Side B (e.g. -112): "))
             polymarket_price_a = float(input("Enter Polymarket price for Side A (e.g. 55 or 0.55): "))
