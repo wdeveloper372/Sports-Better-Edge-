@@ -2,7 +2,14 @@ import sys
 from pathlib import Path
 import streamlit as st
 
+
 sys.path.append(str(Path(__file__).resolve().parent.parent))
+
+#st.image("assests/sbe_logo.svg", width=320)
+
+# st.login()
+# st.logout()
+# st.user()
 
 from edge_calculator_script.sports_bet import (
     nfl_team_fair_prob,
@@ -65,14 +72,20 @@ elif choice == "Soccer player":
         st.write(recommend)
 
 elif choice == "NFL player":
-    odds_a = st.number_input("Pinnacle odds, Side A (e.g. -118)", value=-118.0, step=1.0, key="nflp_oa")
-    odds_b = st.number_input("Pinnacle odds, Side B (e.g. -112)", value=-112.0, step=1.0, key="nflp_ob")
-    price_a = st.number_input("Polymarket price, Side A (e.g. 55)", value=55.0, key="nflp_pa")
-    price_b = st.number_input("Polymarket price, Side B (e.g. 46)", value=46.0, key="nflp_pb")
+    odds_a = st.number_input("Pinnacle odds, Over (e.g. -118)", value=-118.0, step=1.0, key="nflp_oa")
+    odds_b = st.number_input("Pinnacle odds, Under  (e.g. -112)", value=-112.0, step=1.0, key="nflp_ob")
+    price_a = st.number_input("Polymarket price, Yes (e.g. 55)", value=55.0, key="nflp_pa")
+    price_b = st.number_input("Polymarket price, No (e.g. 46)", value=46.0, key="nflp_pb")
 
     if st.button("Calculate", key="nflp_button"):
         true_a, true_b = devig_to_probability(odds_a, odds_b)
         edge_a, recommend_a = edge(true_a, normalize_probability(price_a))
         edge_b, recommend_b = edge(true_b, normalize_probability(price_b))
-        st.write(f"Side A edge: {edge_a:+.2f}% - {recommend_a}")
-        st.write(f"Side B edge: {edge_b:+.2f}% - {recommend_b}")
+        st.write(f"Side Over edge: {edge_a:+.2f}% - {recommend_a}")
+        st.write(f"Side Under edge: {edge_b:+.2f}% - {recommend_b}")
+
+st.text("\n**REMEMBER NEED A POSITIVE EDGE ABOVE 2 %. POSITIVE EDGE TELLS YOU" 
+                "WHEN TO BET AND TRUE PROBABILITY TELL" 
+                "HOW MUCH YOU SHOULD BET**")
+
+

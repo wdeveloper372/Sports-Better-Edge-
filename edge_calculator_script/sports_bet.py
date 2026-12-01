@@ -63,7 +63,7 @@ def edge(true_prob: float, market_prob: float) -> tuple[float, str]:
     edge_percent = (true_prob - market_prob) * 100
 
     if edge_percent < 0:
-        recommend = "Pass DONT BET ON THIS"
+        recommend = "PASS DONT BET ON THIS!!"
     elif edge_percent < 2.0:
         recommend = "Consider Betting the odds are not that great"
     else:
