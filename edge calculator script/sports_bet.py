@@ -78,7 +78,7 @@ def save_results_to_pdf(entries: list[str], filename: str | None = None) -> Path
     pdf_folder.mkdir(exist_ok=True)
 
     if filename is None:
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        timestamp = datetime.now().strftime("%m%d%Y_%H%M%S")
         filename = f"edge_results_{timestamp}.pdf"
 
     output_path = pdf_folder / filename
@@ -87,10 +87,10 @@ def save_results_to_pdf(entries: list[str], filename: str | None = None) -> Path
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.add_page()
 
-    pdf.set_font("Helvetica", style="B", size=16)
+    pdf.set_font("Time New Roman", style="B", size=12)
     pdf.cell(0, 10, text="Sports Betting Edge Calculator Results", new_x="LMARGIN", new_y="NEXT")
 
-    pdf.set_font("Helvetica", size=10)
+    pdf.set_font("Time New Roman", size=12)
     pdf.cell(
         0,
         8,
@@ -100,7 +100,7 @@ def save_results_to_pdf(entries: list[str], filename: str | None = None) -> Path
     )
     pdf.ln(4)
 
-    pdf.set_font("Helvetica", size=11)
+    pdf.set_font("Time New Roman", size=12)
     for entry in entries:
         pdf.multi_cell(0, 7, text=entry)
         pdf.ln(3)
