@@ -108,13 +108,15 @@ def save_results_to_pdf(entries: list[str], filename: str | None = None) -> Path
     pdf.output(str(output_path))
     return output_path
 
+    
 
-def main() -> None:
 
-    """    
+"""def main() -> None:
+    
     This was the original script but since we are using streamlit and just importing
     the functions we no longer are using this portion. We dont remove it since it may come handy in the
     future.
+
 
     results_log: list[str] = []
 
@@ -219,7 +221,8 @@ def main() -> None:
                 print("No valid calculations to save.")
             print("Thank you for using the edge calculator!")
             break
-    """
+    
 
 if __name__ == "__main__":
     main()
+      """
