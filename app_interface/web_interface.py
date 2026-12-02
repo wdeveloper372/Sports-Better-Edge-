@@ -12,6 +12,47 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 # st.logout()
 # st.user()
 
+#password to gain access
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if not st.session_state.logged_in:
+    password = st.text_input("Password", type="password", key="login_pw")
+    if password:
+        if password == st.secrets["app_password"]:
+            st.session_state.logged_in = True
+            st.rerun()
+        else:
+            st.error("Invalid password")
+    st.stop()
+#password to gain access
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if not st.session_state.logged_in:
+    password = st.text_input("Password", type="password", key="login_pw")
+    if password:
+        if password == st.secrets["app_password"]:
+            st.session_state.logged_in = True
+            st.rerun()
+        else:
+            st.error("Invalid password")
+    st.stop()
+
+#password to gain access
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if not st.session_state.logged_in:
+    password = st.text_input("Password", type="password", key="login_pw")
+    if password:
+        if password == st.secrets["app_password"]:
+            st.session_state.logged_in = True
+            st.rerun()
+        else:
+            st.error("Invalid password")
+    st.stop()
+
 from edge_calculator_script.sports_bet import (
     nfl_team_fair_prob,
     soccer_team_fair_prob,
@@ -122,7 +163,7 @@ elif choice == "NFL player":
             st.markdown(f"**Recommend:** <span style='background:#1e8449;color:white;padding:2px 8px;border-radius:4px;font-weight:bold'>{recommend_b}</span>", unsafe_allow_html=True)
 
 st.text("\n**REMEMBER NEED A POSITIVE EDGE ABOVE 2 %. POSITIVE EDGE TELLS YOU" 
-                "WHEN TO BET AND TRUE PROBABILITY TELL" 
-                "HOW MUCH YOU SHOULD BET**")
+                "\nWHEN TO BET AND TRUE PROBABILITY TELL" 
+                "\nHOW MUCH YOU SHOULD BET**")
 
 
