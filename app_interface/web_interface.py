@@ -39,7 +39,12 @@ if choice == "NFL team to win":
         st.write(f"True probability: {true_prob:.2%}")
         st.write(f"Market probability: {market_prob:.2%}")
         st.write(f"Edge: {edge_percent:+.2f}%")
-        st.write(recommend)
+        if edge_percent < 0:
+            st.markdown(f'**Recommend: :red-background[{recommend}]**')
+        elif edge_percent < 2.0:
+            st.markdown(f'**Recommend: :orange-background[{recommend}]**')
+        else:
+            st.markdown(f'**Recommend: :green-background[{recommend}]**')
 
 elif choice == "Soccer team to win":
     team_odds = st.number_input("Target team's odds (e.g. -250)", value=-250.0, step=1.0, key="soc_team")
@@ -54,7 +59,12 @@ elif choice == "Soccer team to win":
         st.write(f"True probability: {true_prob:.2%}")
         st.write(f"Market probability: {market_prob:.2%}")
         st.write(f"Edge: {edge_percent:+.2f}%")
-        st.write(recommend)
+        if edge_percent < 0:
+            st.markdown(f'**Recommend: :red-background[{recommend}]**')
+        elif edge_percent < 2.0:
+            st.markdown(f'**Recommend: :orange-background[{recommend}]**')
+        else:
+            st.markdown(f'**Recommend: :green-background[{recommend}]**')
 
 elif choice == "Soccer player":
     player_odds = st.number_input("Player 'Yes' odds (e.g. 105)", value=105.0, step=1.0, key="plr_odds")
@@ -69,7 +79,12 @@ elif choice == "Soccer player":
         st.write(f"True probability: {true_prob:.2%}")
         st.write(f"Market probability: {market_prob:.2%}")
         st.write(f"Edge: {edge_percent:+.2f}%")
-        st.write(recommend)
+        if edge_percent < 0:
+            st.markdown(f'**Recommend: :red-background[{recommend}]**')
+        elif edge_percent < 2.0:
+            st.markdown(f'**Recommend: :orange-background[{recommend}]**')
+        else:
+            st.markdown(f'**Recommend: :green-background[{recommend}]**')
 
 elif choice == "NFL player":
     odds_a = st.number_input("Pinnacle odds, Over (e.g. -118)", value=-118.0, step=1.0, key="nflp_oa")
@@ -83,6 +98,18 @@ elif choice == "NFL player":
         edge_b, recommend_b = edge(true_b, normalize_probability(price_b))
         st.write(f"Side Over edge: {edge_a:+.2f}% - {recommend_a}")
         st.write(f"Side Under edge: {edge_b:+.2f}% - {recommend_b}")
+        if edge_a < 0:
+            st.markdown(f'**Recommend: :red-background[{recommend_a}]**')
+        elif edge_a < 2.0:
+            st.markdown(f'**Recommend: :orange-background[{recommend_a}]**')
+        else:
+            st.markdown(f'**Recommend: :green-background[{recommend_a}]**')
+        if edge_b < 0:
+            st.markdown(f'**Recommend: :red-background[{recommend_b}]**')
+        elif edge_b < 2.0:
+            st.markdown(f'**Recommend: :orange-background[{recommend_b}]**')
+        else:
+            st.markdown(f'**Recommend: :green-background[{recommend_b}]**')
 
 st.text("\n**REMEMBER NEED A POSITIVE EDGE ABOVE 2 %. POSITIVE EDGE TELLS YOU" 
                 "WHEN TO BET AND TRUE PROBABILITY TELL" 
