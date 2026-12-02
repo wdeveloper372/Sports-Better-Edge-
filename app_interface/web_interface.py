@@ -25,33 +25,7 @@ if not st.session_state.logged_in:
         else:
             st.error("Invalid password")
     st.stop()
-#password to gain access
-if "logged_in" not in st.session_state:
-    st.session_state.logged_in = False
 
-if not st.session_state.logged_in:
-    password = st.text_input("Password", type="password", key="login_pw")
-    if password:
-        if password == st.secrets["app_password"]:
-            st.session_state.logged_in = True
-            st.rerun()
-        else:
-            st.error("Invalid password")
-    st.stop()
-
-#password to gain access
-if "logged_in" not in st.session_state:
-    st.session_state.logged_in = False
-
-if not st.session_state.logged_in:
-    password = st.text_input("Password", type="password", key="login_pw")
-    if password:
-        if password == st.secrets["app_password"]:
-            st.session_state.logged_in = True
-            st.rerun()
-        else:
-            st.error("Invalid password")
-    st.stop()
 
 from edge_calculator_script.sports_bet import (
     nfl_team_fair_prob,
