@@ -122,7 +122,7 @@ elif choice == "NFL player":
         edge_b, recommend_b = edge(true_b, normalize_probability(price_b))
         st.write(f"Player: {player_name}")
         st.write(f"Bet yes Probability: {true_a:.2%}")
-        st.write(f"Bet yes:  Over edge: {edge_a:+.2f}% - {recommend_a}")
+        st.write(f"Bet yes:  Over edge: {edge_a:+.2f} ")
         if edge_a < 0:
             st.markdown(f"**Recommend:** <span style='background:#c0392b;color:white;padding:2px 8px;border-radius:4px;font-weight:bold'>{recommend_a}</span>", unsafe_allow_html=True)
         elif edge_a < 2.0:
@@ -133,7 +133,7 @@ elif choice == "NFL player":
         st.write("********************************************************************************************")
         
         st.write(f"Bet no True Probability: {true_b:.2%}")
-        st.write(f"Bet no:  Under edge: {edge_b:+.2f}% - {recommend_b}")
+        st.write(f"Bet no:  Under edge: {edge_b:+.2f} ")
         if edge_b < 0:
             st.markdown(f"**Recommend:** <span style='background:#c0392b;color:white;padding:2px 8px;border-radius:4px;font-weight:bold'>{recommend_b}</span>", unsafe_allow_html=True)
         elif edge_b < 2.0:
