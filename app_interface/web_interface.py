@@ -121,7 +121,7 @@ elif choice == "NFL player":
         edge_a, recommend_a = edge(true_a, normalize_probability(price_a))
         edge_b, recommend_b = edge(true_b, normalize_probability(price_b))
         st.write(f"Player: {player_name}")
-        st.write(f"Bet yes Probability: {true_a:.2%}")
+        st.write(f"Bet yes True Probability: {true_a:.2%}")
         st.write(f"Bet yes:  Over edge: {edge_a:+.2f} ")
         if edge_a < 0:
             st.markdown(f"**Recommend:** <span style='background:#c0392b;color:white;padding:2px 8px;border-radius:4px;font-weight:bold'>{recommend_a}</span>", unsafe_allow_html=True)
