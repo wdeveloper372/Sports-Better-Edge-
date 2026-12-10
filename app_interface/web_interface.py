@@ -145,4 +145,6 @@ st.text("\n**REMEMBER NEED A POSITIVE EDGE ABOVE 2 %. POSITIVE EDGE TELLS YOU"
                 "\nWHEN TO BET AND TRUE PROBABILITY TELL" 
                 "\nHOW MUCH YOU SHOULD BET**")
 
+st.caption("\n Educational use only.")
+
 
