@@ -6,7 +6,14 @@ import streamlit as st
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-st.image("assets/sbe_logo.svg", width=320)
+ASSETS_DIR = Path(__file__).resolve().parent / "assets"
+
+st.set_page_config(
+    page_title="Edge Calculator",
+    page_icon=str(ASSETS_DIR / "sbe_icon.svg"),
+)
+
+st.image(str(ASSETS_DIR / "sbe_logo.svg"), width=320)
 
 # st.login()
 # st.logout()
