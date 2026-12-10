@@ -6,25 +6,25 @@ import streamlit as st
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-#st.image("assests/sbe_logo.svg", width=320)
+st.image("assets/sbe_logo.svg", width=320)
 
 # st.login()
 # st.logout()
 # st.user()
 
-#password to gain access
-if "logged_in" not in st.session_state:
-    st.session_state.logged_in = False
+#password to gain access. In case we want to lock it in the future
+# if "logged_in" not in st.session_state:
+#     st.session_state.logged_in = False
 
-if not st.session_state.logged_in:
-    password = st.text_input("Password", type="password", key="login_pw")
-    if password:
-        if password == st.secrets["app_password"]:
-            st.session_state.logged_in = True
-            st.rerun()
-        else:
-            st.error("Invalid password")
-    st.stop()
+# if not st.session_state.logged_in:
+#     password = st.text_input("Password", type="password", key="login_pw")
+#     if password:
+#         if password == st.secrets["app_password"]:
+#             st.session_state.logged_in = True
+#             st.rerun()
+#         else:
+#             st.error("Invalid password")
+#     st.stop()
 
 
 from edge_calculator_script.sports_bet import (
